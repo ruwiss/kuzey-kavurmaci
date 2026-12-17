@@ -100,7 +100,7 @@ export default function AccountModal({ user, orders, favorites, onLogin, onLogou
             {favorites.map((product) => (
               <li key={product.id} className="line">
                 <div className="thumb">
-                  <ProductMedia media={product.media} compact />
+                  <ProductMedia media={product.media} />
                 </div>
                 <div className="line-info">
                   <p className="line-name">{product.name}</p>

@@ -17,7 +17,7 @@ export default function FavoritesModal({ products, onOpenProduct, onRemove, onCl
             {products.map((product) => (
               <li key={product.id} className="line">
                 <div className="thumb">
-                  <ProductMedia media={product.media} compact />
+                  <ProductMedia media={product.media} />
                 </div>
                 <div className="line-info">
                   <p className="line-name">{product.name}</p>

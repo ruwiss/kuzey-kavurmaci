@@ -52,7 +52,7 @@ export default function CartDrawer({ items, totals, coupon, onQuantity, onRemove
               {items.map((item) => (
                 <li key={item.key} className="line">
                   <div className="thumb">
-                    <ProductMedia media={item.media} compact />
+                    <ProductMedia media={item.media} />
                   </div>
                   <div className="line-info">
                     <p className="line-name">{item.name}</p>

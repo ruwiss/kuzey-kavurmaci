@@ -4,10 +4,7 @@ import { BagIcon, HeartIcon, Logo, UserIcon } from './Icons.jsx'
 export default function Header({ activeCategory, onCategory, cartCount, favoriteCount, user, onOpenCart, onOpenFavorites, onOpenAccount }) {
   return (
     <>
-      <div className="announcement">
-        <span>500 ₺ ve üzeri ücretsiz kargo</span>
-        <span className="announcement-extra">Siparişiniz kavrumdan sonraki 48 saat içinde yola çıkar</span>
-      </div>
+      <div className="announcement">500 ₺ ve üzeri ücretsiz kargo</div>
 
       <header className="site-header">
         <div className="header-row">

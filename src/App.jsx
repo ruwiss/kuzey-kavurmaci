@@ -114,7 +114,7 @@ export default function App() {
       />
 
       <main>
-        <Hero onCategory={goToCategory} onOpen={openProduct} />
+        <Hero onCategory={goToCategory} />
         <Catalog
           filters={filters}
           products={visibleProducts}

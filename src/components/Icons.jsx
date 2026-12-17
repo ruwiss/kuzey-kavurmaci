@@ -5,13 +5,13 @@ const base = {
   fill: 'none',
   stroke: 'currentColor',
   strokeWidth: 1.6,
-  strokeLinecap: 'square',
-  strokeLinejoin: 'miter',
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
   'aria-hidden': true,
 }
 
 export const HeartIcon = ({ filled }) => (
-  <svg {...base} strokeLinejoin="round" fill={filled ? 'currentColor' : 'none'}>
+  <svg {...base} fill={filled ? 'currentColor' : 'none'}>
     <path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.8 4.5 7 4.5c2 0 3.8 1.1 5 3 1.2-1.9 3-3 5-3 3.2 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z" />
   </svg>
 )
@@ -52,12 +52,6 @@ export const PlusIcon = () => (
 export const MinusIcon = () => (
   <svg {...base} width={14} height={14}>
     <path d="M4 12h16" />
-  </svg>
-)
-
-export const ArrowIcon = () => (
-  <svg {...base}>
-    <path d="M4 12h15M13 6l6 6-6 6" />
   </svg>
 )
 

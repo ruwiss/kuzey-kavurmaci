@@ -27,18 +27,18 @@ export default function ProductCard({ product, isFavorite, onToggleFavorite, onO
         </button>
       </div>
       <div className="card-body">
+        <p className="card-meta">
+          <span>{product.media.label?.country ?? product.category}</span>
+          <span className="rating">
+            <StarIcon /> {product.rating.toLocaleString('tr-TR')} ({product.reviews})
+          </span>
+        </p>
         <h3>
           <button type="button" className="card-title" onClick={stop(() => onOpen(product))}>
             {product.name}
           </button>
         </h3>
         <p className="notes">{product.notes.join(', ')}</p>
-        <p className="card-meta">
-          <span>{product.category}</span>
-          <span className="rating">
-            <StarIcon /> {product.rating.toLocaleString('tr-TR')} ({product.reviews})
-          </span>
-        </p>
         <div className="card-foot">
           <strong className="price">{formatPrice(product.price)}</strong>
           <button
