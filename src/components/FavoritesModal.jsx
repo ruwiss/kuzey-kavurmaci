@@ -1,6 +1,6 @@
 import { formatPrice } from '../lib/pricing.js'
 import Modal from './Modal.jsx'
-import ProductArt from './ProductArt.jsx'
+import ProductMedia from './ProductMedia.jsx'
 
 export default function FavoritesModal({ products, onOpenProduct, onRemove, onClose }) {
   return (
@@ -17,7 +17,7 @@ export default function FavoritesModal({ products, onOpenProduct, onRemove, onCl
             {products.map((product) => (
               <li key={product.id} className="line">
                 <div className="thumb">
-                  <ProductArt art={product.art} category={product.category} />
+                  <ProductMedia media={product.media} compact />
                 </div>
                 <div className="line-info">
                   <p className="line-name">{product.name}</p>

@@ -1,6 +1,6 @@
 import { canQuickAdd } from '../lib/catalog.js'
 import { formatPrice } from '../lib/pricing.js'
-import ProductArt from './ProductArt.jsx'
+import ProductMedia from './ProductMedia.jsx'
 import { HeartIcon, StarIcon } from './Icons.jsx'
 
 export default function ProductCard({ product, isFavorite, onToggleFavorite, onOpen, onQuickAdd }) {
@@ -13,7 +13,7 @@ export default function ProductCard({ product, isFavorite, onToggleFavorite, onO
   return (
     <article className={available ? 'card' : 'card sold-out'} onClick={() => onOpen(product)}>
       <div className="card-media">
-        <ProductArt art={product.art} category={product.category} label={product.name} />
+        <ProductMedia media={product.media} label={product.name} />
         {!product.inStock && <span className="tag tag-out">Stokta Yok</span>}
         {product.inStock && product.badge && <span className="tag">{product.badge}</span>}
         <button
@@ -27,23 +27,23 @@ export default function ProductCard({ product, isFavorite, onToggleFavorite, onO
         </button>
       </div>
       <div className="card-body">
-        <div className="card-meta">
-          <span>{product.category}</span>
-          <span className="rating">
-            <StarIcon /> {product.rating.toLocaleString('tr-TR')} ({product.reviews})
-          </span>
-        </div>
         <h3>
           <button type="button" className="card-title" onClick={stop(() => onOpen(product))}>
             {product.name}
           </button>
         </h3>
-        <p className="notes">{product.notes.join(' · ')}</p>
+        <p className="notes">{product.notes.join(', ')}</p>
+        <p className="card-meta">
+          <span>{product.category}</span>
+          <span className="rating">
+            <StarIcon /> {product.rating.toLocaleString('tr-TR')} ({product.reviews})
+          </span>
+        </p>
         <div className="card-foot">
           <strong className="price">{formatPrice(product.price)}</strong>
           <button
             type="button"
-            className="button button-small"
+            className="button button-outline button-small"
             disabled={!available}
             onClick={stop(() => onQuickAdd(product))}
             aria-label={available ? `${product.name} sepete ekle` : `${product.name} tükendi`}

@@ -1,25 +1,25 @@
 const base = {
-  width: 20,
-  height: 20,
+  width: 18,
+  height: 18,
   viewBox: '0 0 24 24',
   fill: 'none',
   stroke: 'currentColor',
-  strokeWidth: 1.7,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
+  strokeWidth: 1.6,
+  strokeLinecap: 'square',
+  strokeLinejoin: 'miter',
   'aria-hidden': true,
 }
 
 export const HeartIcon = ({ filled }) => (
-  <svg {...base} fill={filled ? 'currentColor' : 'none'}>
+  <svg {...base} strokeLinejoin="round" fill={filled ? 'currentColor' : 'none'}>
     <path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.8 4.5 7 4.5c2 0 3.8 1.1 5 3 1.2-1.9 3-3 5-3 3.2 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z" />
   </svg>
 )
 
 export const BagIcon = () => (
   <svg {...base}>
-    <path d="M5 8h14l-1 12H6L5 8z" />
-    <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+    <path d="M5 8.5h14L18 20H6z" />
+    <path d="M9 11V7a3 3 0 0 1 6 0v4" />
   </svg>
 )
 
@@ -43,22 +43,42 @@ export const CloseIcon = () => (
   </svg>
 )
 
+export const PlusIcon = () => (
+  <svg {...base} width={14} height={14}>
+    <path d="M12 4v16M4 12h16" />
+  </svg>
+)
+
+export const MinusIcon = () => (
+  <svg {...base} width={14} height={14}>
+    <path d="M4 12h16" />
+  </svg>
+)
+
+export const ArrowIcon = () => (
+  <svg {...base}>
+    <path d="M4 12h15M13 6l6 6-6 6" />
+  </svg>
+)
+
+export const CheckIcon = () => (
+  <svg {...base} width={28} height={28} strokeWidth={2}>
+    <path d="m4.5 12.5 5 5 10-11" />
+  </svg>
+)
+
 export const StarIcon = () => (
-  <svg {...base} width={14} height={14} fill="currentColor" stroke="none">
+  <svg {...base} width={12} height={12} fill="currentColor" stroke="none">
     <path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.4 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.4 6.4-.9z" />
   </svg>
 )
 
 export const Logo = () => (
   <span className="logo">
-    <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="31" fill="#2b1a12" />
-      <ellipse cx="32" cy="32" rx="14" ry="21" fill="#b9582f" transform="rotate(32 32 32)" />
-      <path d="M41 16C27 24 39 38 23 48" fill="none" stroke="#f7f1e7" strokeWidth="3.5" strokeLinecap="round" />
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="16" fill="currentColor" />
+      <path className="logo-seam" d="M23 4.5C12 9 22 22 9 27.5" fill="none" strokeWidth="2.6" />
     </svg>
-    <span className="logo-text">
-      <strong>Kuzey Kavurmacı</strong>
-      <small>İstanbul · Nitelikli Kahve</small>
-    </span>
+    <span className="logo-text">Kuzey Kavurmacı</span>
   </span>
 )

@@ -3,6 +3,7 @@ import { CITIES, PAYMENT_METHODS, validateCheckout } from '../lib/checkout.js'
 import { formatPrice } from '../lib/pricing.js'
 import Modal from './Modal.jsx'
 import Summary from './Summary.jsx'
+import { CheckIcon } from './Icons.jsx'
 
 export default function CheckoutModal({ items, totals, coupon, user, onSubmit, onShowOrders, onClose }) {
   const [form, setForm] = useState({
@@ -47,7 +48,9 @@ export default function CheckoutModal({ items, totals, coupon, user, onSubmit, o
     return (
       <Modal key="onay" title="Sipariş onayı" onClose={onClose} className="confirm-dialog">
         <div className="confirm">
-          <span className="confirm-mark" aria-hidden="true">✓</span>
+          <span className="confirm-mark" aria-hidden="true">
+            <CheckIcon />
+          </span>
           <h2>Siparişiniz alındı!</h2>
           <p>Teşekkürler {order.customer.fullName}. Kahveniz hazırlanmaya başladı.</p>
           <p className="order-number">
@@ -107,12 +110,14 @@ export default function CheckoutModal({ items, totals, coupon, user, onSubmit, o
         </label>
         <fieldset className="payment">
           <legend>Ödeme yöntemi</legend>
-          {PAYMENT_METHODS.map((method) => (
-            <label key={method} className={form.payment === method ? 'selected' : ''}>
-              <input type="radio" name="payment" value={method} checked={form.payment === method} onChange={update('payment')} />
-              {method}
-            </label>
-          ))}
+          <div className="segmented">
+            {PAYMENT_METHODS.map((method) => (
+              <label key={method} className={form.payment === method ? 'selected' : ''}>
+                <input type="radio" name="payment" value={method} checked={form.payment === method} onChange={update('payment')} />
+                {method}
+              </label>
+            ))}
+          </div>
           {form.payment === 'Kart (Demo)' && <p className="hint">Demo ödeme: kart bilgisi istenmez, tahsilat yapılmaz.</p>}
           {form.payment === 'Havale / EFT' && <p className="hint">Hesap bilgileri sipariş onayıyla birlikte e-posta adresinize iletilir.</p>}
         </fieldset>
@@ -130,7 +135,7 @@ export default function CheckoutModal({ items, totals, coupon, user, onSubmit, o
                 {item.quantity} × {item.name}
                 {item.grind && <small>{item.grind}</small>}
               </span>
-              <span>{formatPrice(item.price * item.quantity)}</span>
+              <span className="price">{formatPrice(item.price * item.quantity)}</span>
             </li>
           ))}
         </ul>

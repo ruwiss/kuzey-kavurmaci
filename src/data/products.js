@@ -15,7 +15,7 @@ export const PRODUCTS = [
     notes: ['Yasemin', 'Bergamot', 'Şeftali'],
     description: 'Gedeo bölgesinin yüksek rakımlı bahçelerinden gelen, yıkanmış işlem görmüş tek köken. Filtre demlemede çiçeksi ve berrak bir fincan verir.',
     details: [['Rakım', '1.950–2.200 m'], ['İşlem', 'Yıkanmış'], ['Kavrum', 'Açık']],
-    art: { type: 'bag', bag: '#d9a441', label: '#fbf6ec', ink: '#3a2415', pattern: 'sun', origin: 'ETİYOPYA', region: 'Yirgacheffe' },
+    media: { photo: 'etiyopya', label: { color: '#f0b429', ink: '#111110', country: 'Etiyopya', name: 'Yirgacheffe' } },
   },
   {
     id: 'hario-v60-dripper',
@@ -28,7 +28,7 @@ export const PRODUCTS = [
     notes: ['1–4 fincan', 'Seramik', 'Isıyı korur'],
     description: 'Spiral iç yapısı ve geniş tek deliğiyle demlemenin hızını size bırakan klasik damlatıcı. Arita seramiğinden üretilmiştir.',
     details: [['Kapasite', '1–4 fincan'], ['Malzeme', 'Seramik'], ['Filtre', '02 numara']],
-    art: { type: 'dripper', main: '#b9582f', accent: '#8e3f1f' },
+    media: { photo: 'dripper' },
   },
   {
     id: 'kolombiya-huila',
@@ -41,7 +41,7 @@ export const PRODUCTS = [
     notes: ['Karamel', 'Kırmızı elma', 'Kakao'],
     description: 'Huila’daki küçük aile çiftliklerinden gelen dengeli ve tatlı bir harman. Hem filtrede hem espressoda rahat içimli.',
     details: [['Rakım', '1.600–1.850 m'], ['İşlem', 'Yıkanmış'], ['Kavrum', 'Orta']],
-    art: { type: 'bag', bag: '#a8432a', label: '#f8ead8', ink: '#4a1f12', pattern: 'waves', origin: 'KOLOMBİYA', region: 'Huila' },
+    media: { photo: 'kolombiya', label: { color: '#c2412d', ink: '#fffaf5', country: 'Kolombiya', name: 'Huila' } },
   },
   {
     id: 'seramik-kupa',
@@ -54,7 +54,7 @@ export const PRODUCTS = [
     notes: ['Terakota sır', '300 ml', 'El yapımı'],
     description: 'Avanos’ta elde şekillendirilen, mat terakota sırlı kupa. Her biri küçük farklılıklar taşır.',
     details: [['Hacim', '300 ml'], ['Malzeme', 'Stoneware'], ['Bakım', 'Makinede yıkanabilir']],
-    art: { type: 'mug', main: '#c4673c', accent: '#f0dfc6' },
+    media: { photo: 'kupa' },
   },
   {
     id: 'kuzey-espresso',
@@ -68,7 +68,7 @@ export const PRODUCTS = [
     notes: ['Bitter çikolata', 'Kuru incir', 'Pekmez'],
     description: 'Brezilya ve Kolombiya çekirdeklerinden oluşan ev harmanımız. Sütlü içeceklerde gövdesini kaybetmez.',
     details: [['Harman', 'Brezilya, Kolombiya'], ['İşlem', 'Doğal ve yıkanmış'], ['Kavrum', 'Orta-koyu']],
-    art: { type: 'bag', bag: '#2f2521', label: '#e9d8bd', ink: '#2f2521', pattern: 'mountain', origin: 'KUZEY', region: 'Espresso' },
+    media: { photo: 'espresso', label: { color: '#f4f3ee', ink: '#111110', country: 'Kuzey Harmanı', name: 'Espresso' } },
   },
   {
     id: 'el-degirmeni',
@@ -81,7 +81,7 @@ export const PRODUCTS = [
     notes: ['Konik çelik bıçak', '30 kademe', 'Seyahat boyu'],
     description: 'Espresso inceliğinden French press kalınlığına kadar tutarlı öğütme sağlayan alüminyum gövdeli el değirmeni.',
     details: [['Bıçak', '38 mm konik çelik'], ['Kademe', '30'], ['Hazne', '25 g']],
-    art: { type: 'grinder', main: '#4b4642', accent: '#a9744a' },
+    media: { photo: 'degirmen' },
   },
   {
     id: 'hario-cam-karaf',
@@ -94,7 +94,7 @@ export const PRODUCTS = [
     notes: ['Isıya dayanıklı cam', '600 ml', 'V60 uyumlu'],
     description: 'V60 damlatıcıyla birlikte kullanılmak üzere tasarlanmış, ölçek çizgili ve ısıya dayanıklı cam sürahi.',
     details: [['Hacim', '600 ml'], ['Malzeme', 'Borosilikat cam'], ['Kapak', 'Silikon contalı']],
-    art: { type: 'carafe', main: '#7a3b1e', accent: '#2b1a12' },
+    media: { photo: 'karaf' },
   },
   {
     id: 'v60-filtre-kagidi',
@@ -107,7 +107,7 @@ export const PRODUCTS = [
     notes: ['02 numara', 'Beyazlatılmış', '100 adet'],
     description: 'V60 02 damlatıcılarla uyumlu, kağıt tadı bırakmayan konik filtre. Paket içinde 100 adet bulunur.',
     details: [['Boy', '02'], ['Adet', '100'], ['Menşei', 'Japonya']],
-    art: { type: 'filters', main: '#5f6f52', accent: '#fbf6ec' },
+    media: { photo: 'filtre' },
   },
   {
     id: 'kenya-nyeri',
@@ -121,7 +121,7 @@ export const PRODUCTS = [
     notes: ['Frenk üzümü', 'Greyfurt', 'Esmer şeker'],
     description: 'Kenya Dağı eteklerinden canlı asiditeli, dolgun gövdeli bir mikro lot. Soğuk demlemede de parlar.',
     details: [['Rakım', '1.700–1.900 m'], ['İşlem', 'Çift yıkama'], ['Kavrum', 'Açık-orta']],
-    art: { type: 'bag', bag: '#6d2f3f', label: '#f6e7dc', ink: '#4c1a27', pattern: 'dots', origin: 'KENYA', region: 'Nyeri AA' },
+    media: { photo: 'kenya', label: { color: '#5b1a35', ink: '#fbeef1', country: 'Kenya', name: 'Nyeri AA' } },
   },
   {
     id: 'gooseneck-kettle',
@@ -134,7 +134,7 @@ export const PRODUCTS = [
     notes: ['Kuğu boynu', 'Termometreli', '1 litre'],
     description: 'Dökme hızını kolayca kontrol etmenizi sağlayan ince ağızlı, kapağında termometre bulunan paslanmaz çelik ısıtıcı.',
     details: [['Hacim', '1 L'], ['Malzeme', 'Paslanmaz çelik'], ['Ocak', 'İndüksiyon uyumlu']],
-    art: { type: 'kettle', main: '#27211e', accent: '#b9582f' },
+    media: { photo: 'isitici' },
   },
   {
     id: 'brezilya-cerrado',
@@ -147,7 +147,7 @@ export const PRODUCTS = [
     notes: ['Fındık', 'Sütlü çikolata', 'Bal'],
     description: 'Düşük asiditeli, yumuşak ve fındıksı bir günlük kahve. Türk kahvesi öğütümüne de çok yakışır.',
     details: [['Rakım', '1.100–1.250 m'], ['İşlem', 'Doğal'], ['Kavrum', 'Orta']],
-    art: { type: 'bag', bag: '#5f6f52', label: '#f4eedd', ink: '#2f3a28', pattern: 'stripes', origin: 'BREZİLYA', region: 'Cerrado' },
+    media: { photo: 'brezilya', label: { color: '#1f5c43', ink: '#eef6ee', country: 'Brezilya', name: 'Cerrado' } },
   },
   {
     id: 'french-press',
@@ -160,7 +160,7 @@ export const PRODUCTS = [
     notes: ['Çelik süzgeç', '600 ml', 'Kolay temizlik'],
     description: 'Dolgun gövdeli kahve sevenler için çift süzgeçli, çelik çerçeveli klasik French press.',
     details: [['Hacim', '600 ml'], ['Malzeme', 'Cam ve çelik'], ['Demleme', '4 dakika']],
-    art: { type: 'press', main: '#3d332e', accent: '#7a3b1e' },
+    media: { photo: 'french-press' },
   },
   {
     id: 'pirinc-olcu-kasigi',
@@ -173,6 +173,6 @@ export const PRODUCTS = [
     notes: ['10 gram', 'Masif pirinç', 'Uzun sap'],
     description: 'Tek seferde yaklaşık 10 gram çekirdek alan, zamanla güzelleşen masif pirinç ölçek.',
     details: [['Ölçü', '≈ 10 g'], ['Malzeme', 'Pirinç'], ['Uzunluk', '16 cm']],
-    art: { type: 'spoon', main: '#c9a24a', accent: '#8a6a23' },
+    media: { photo: 'kasik' },
   },
 ]

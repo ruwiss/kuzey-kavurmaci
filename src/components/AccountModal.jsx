@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { isValidEmail } from '../lib/checkout.js'
 import { formatPrice } from '../lib/pricing.js'
 import Modal from './Modal.jsx'
-import ProductArt from './ProductArt.jsx'
+import ProductMedia from './ProductMedia.jsx'
 
 const DEMO_USER = { name: 'Demo Kullanıcı', email: 'demo@kuzeykavurmaci.com' }
 
@@ -79,13 +79,13 @@ export default function AccountModal({ user, orders, favorites, onLogin, onLogou
             {orders.map((order) => (
               <li key={order.number}>
                 <div className="order-head">
-                  <strong>{order.number}</strong>
+                  <strong className="order-code">{order.number}</strong>
                   <span>{new Date(order.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                 </div>
                 <p>{order.items.map((item) => `${item.quantity} × ${item.name}`).join(', ')}</p>
                 <div className="order-head">
                   <span className="status">Hazırlanıyor</span>
-                  <strong>{formatPrice(order.totals.total)}</strong>
+                  <strong className="price">{formatPrice(order.totals.total)}</strong>
                 </div>
               </li>
             ))}
@@ -100,7 +100,7 @@ export default function AccountModal({ user, orders, favorites, onLogin, onLogou
             {favorites.map((product) => (
               <li key={product.id} className="line">
                 <div className="thumb">
-                  <ProductArt art={product.art} category={product.category} />
+                  <ProductMedia media={product.media} compact />
                 </div>
                 <div className="line-info">
                   <p className="line-name">{product.name}</p>

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { COUPONS, FREE_SHIPPING_LIMIT, formatPrice } from '../lib/pricing.js'
 import Modal from './Modal.jsx'
-import ProductArt from './ProductArt.jsx'
+import ProductMedia from './ProductMedia.jsx'
 import Summary from './Summary.jsx'
+import { MinusIcon, PlusIcon } from './Icons.jsx'
 
 export default function CartDrawer({ items, totals, coupon, onQuantity, onRemove, onApplyCoupon, onRemoveCoupon, onCheckout, onClose }) {
   const [code, setCode] = useState('')
@@ -51,23 +52,23 @@ export default function CartDrawer({ items, totals, coupon, onQuantity, onRemove
               {items.map((item) => (
                 <li key={item.key} className="line">
                   <div className="thumb">
-                    <ProductArt art={item.art} />
+                    <ProductMedia media={item.media} compact />
                   </div>
                   <div className="line-info">
                     <p className="line-name">{item.name}</p>
                     {item.grind && <p className="line-option">Öğütme: {item.grind}</p>}
                     <div className="stepper small">
                       <button type="button" onClick={() => onQuantity(item.key, -1)} disabled={item.quantity === 1} aria-label={`${item.name} adedini azalt`}>
-                        −
+                        <MinusIcon />
                       </button>
                       <output>{item.quantity}</output>
                       <button type="button" onClick={() => onQuantity(item.key, 1)} aria-label={`${item.name} adedini artır`}>
-                        +
+                        <PlusIcon />
                       </button>
                     </div>
                   </div>
                   <div className="line-end">
-                    <strong>{formatPrice(item.price * item.quantity)}</strong>
+                    <strong className="price">{formatPrice(item.price * item.quantity)}</strong>
                     <button type="button" className="link" onClick={() => onRemove(item.key)} aria-label={`${item.name} ürününü sil`}>
                       Sil
                     </button>
@@ -80,7 +81,7 @@ export default function CartDrawer({ items, totals, coupon, onQuantity, onRemove
           <div className="drawer-foot">
             <form className="coupon" onSubmit={submit}>
               <input value={code} onChange={(event) => setCode(event.target.value)} placeholder="İndirim kodu" aria-label="İndirim kodu" />
-              <button type="submit" className="button button-outline button-small">
+              <button type="submit" className="button button-outline">
                 Uygula
               </button>
             </form>

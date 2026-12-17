@@ -22,7 +22,7 @@ export default function Footer({ onCategory }) {
       <div className="container footer-grid">
         <div>
           <Logo />
-          <p>Caferağa Mahallesi, Kadıköy / İstanbul. Hafta içi ve cumartesi 08.30 – 19.00 arası açığız.</p>
+          <p className="footer-address">Caferağa Mahallesi, Kadıköy / İstanbul. Hafta içi ve cumartesi 08.30 – 19.00 arası açığız.</p>
         </div>
         <nav aria-label="Alt menü">
           <h3>Mağaza</h3>

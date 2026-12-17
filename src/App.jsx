@@ -31,7 +31,7 @@ export default function App() {
     () =>
       cart.flatMap((line) => {
         const product = findProduct(line.id)
-        return product ? [{ ...line, name: product.name, price: product.price, art: product.art }] : []
+        return product ? [{ ...line, name: product.name, price: product.price, media: product.media }] : []
       }),
     [cart],
   )
@@ -114,7 +114,7 @@ export default function App() {
       />
 
       <main>
-        <Hero onCategory={goToCategory} />
+        <Hero onCategory={goToCategory} onOpen={openProduct} />
         <Catalog
           filters={filters}
           products={visibleProducts}

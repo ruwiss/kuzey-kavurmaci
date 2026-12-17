@@ -25,7 +25,7 @@ export default function Modal({ title, onClose, className = '', variant = 'cente
         <button type="button" className="dialog-close" onClick={onClose} aria-label="Kapat">
           <CloseIcon />
         </button>
-        {children}
+        <div className="dialog-body">{children}</div>
       </div>
     </div>
   )
